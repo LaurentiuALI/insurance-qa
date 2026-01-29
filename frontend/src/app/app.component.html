@@ -1,0 +1,60 @@
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h2>Insurance Quote Generator</h2>
+    </div>
+    <div class="card-body">
+      
+      <!-- Input Form -->
+      <form (ngSubmit)="calculate()" #insuranceForm="ngForm">
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label for="firstName" class="form-label">First Name</label>
+            <input type="text" class="form-control" id="firstName" required [(ngModel)]="model.firstName" name="firstName">
+          </div>
+          <div class="col-md-6">
+            <label for="lastName" class="form-label">Last Name</label>
+            <input type="text" class="form-control" id="lastName" required [(ngModel)]="model.lastName" name="lastName">
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label for="age" class="form-label">Age</label>
+            <input type="number" class="form-control" id="age" required [(ngModel)]="model.age" name="age">
+          </div>
+          <div class="col-md-4">
+            <label for="type" class="form-label">Type</label>
+            <select class="form-select" id="type" [(ngModel)]="model.insuranceType" name="insuranceType">
+              <option value="HEALTH">Health</option>
+              <option value="CAR">Car</option>
+              <option value="HOME">Home</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="amount" class="form-label">Coverage Amount ($)</label>
+            <input type="number" class="form-control" id="amount" required [(ngModel)]="model.coverageAmount" name="coverageAmount">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="!insuranceForm.form.valid || isLoading">
+          {{ isLoading ? 'Calculating...' : 'Calculate Premium' }}
+        </button>
+      </form>
+
+      <hr class="my-4" *ngIf="calculatedRequest">
+
+      <!-- Result Section -->
+      <div *ngIf="calculatedRequest" class="alert alert-success">
+        <h4>Quote Summary</h4>
+        <p><strong>Monthly Premium:</strong> ${{ calculatedRequest.calculatedPremium | number:'1.2-2' }}</p>
+        <p class="text-muted">Based on age {{ calculatedRequest.age }} and {{ calculatedRequest.insuranceType }} coverage.</p>
+        
+        <button class="btn btn-success" (click)="finalize()">
+          Finalize & Download Contract (PDF)
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
